@@ -2,6 +2,10 @@
 
 A small full-stack app that manages sales leads and **automatically routes each one to the best-fit advisor**, with a recorded reason for every decision. Built as a portfolio project. **All data is fake.**
 
+**Live demo:** [https://leadflow-routing-system-mtbvwqm7zjoho597phqn3a.streamlit.app/](https://leadflow-routing-system-mtbvwqm7zjoho597phqn3a.streamlit.app/) (free tier: may take ~30 seconds to wake up)
+
+![Dashboard](docs/screenshots/dashboard.png)
+
 **Stack:** Streamlit (UI) · FastAPI + Pydantic (API) · SQLAlchemy · Supabase PostgreSQL · pytest
 
 ```
@@ -9,6 +13,11 @@ Streamlit  ──HTTP──▶  FastAPI  ──SQLAlchemy──▶  Supabase Pos
  (frontend)           (backend: routing service)   (leads, advisors,
                                                     assignments, assignment_history)
 ```
+
+## Screenshots
+| Advisors: capacity and live workload | Assignments: why each advisor was chosen |
+|---|---|
+| ![Advisors](docs/screenshots/advisors.png) | ![Assignments](docs/screenshots/assignments.png) |
 
 ## Features
 - **Leads:** create, filter, edit, track status (New → Contacted → Qualified → Converted / Lost)
