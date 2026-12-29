@@ -22,24 +22,24 @@ Streamlit  ──HTTP──▶  FastAPI  ──SQLAlchemy──▶  Supabase Pos
 - **Assignments:** view lead ↔ advisor, manual reassignment, full change history
 - **Dashboard:** total / assigned / unassigned leads, active advisors, workload and status charts
 
-## Run locally
+## Run locally (one command)
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r backend/requirements.txt -r frontend/requirements.txt
-cp .env.example .env            # optional: set DATABASE_URL to Supabase; defaults to local SQLite
+pip install -r requirements.txt
+streamlit run frontend/app.py
+```
+The app starts its own local SQLite database and fills it with fake data. No setup needed.
 
-cd backend
-python ../db/seed.py            # fake demo data
-uvicorn app.main:app --reload   # API + docs at http://localhost:8000/docs
-
-# in a second terminal
-cd frontend && streamlit run app.py
+**Optional: run the API as a separate server** (FastAPI docs at `/docs`)
+```bash
+cd backend && uvicorn app.main:app --reload          # terminal 1
+API_URL=http://localhost:8000 streamlit run frontend/app.py   # terminal 2 (from repo root)
 ```
 
-## Supabase setup
-1. Create a free project, then copy the connection string (Project Settings → Database)
-2. Put it in `.env` as `DATABASE_URL=postgresql+psycopg2://...`
-3. Tables are created on API start-up (or run `db/schema.sql` in the SQL editor)
+## Deploy free (Streamlit Community Cloud)
+1. Sign in at share.streamlit.io with GitHub, then **New app**, pick this repo, branch `main`, main file `frontend/app.py`
+2. Deploy. It starts with a self-seeding demo database (resets when the app restarts)
+3. To keep data, create a free Supabase project and add `DATABASE_URL = "postgresql+psycopg2://..."` under the app's **Settings > Secrets**. Tables are created automatically
 
 ## Tests
 ```bash

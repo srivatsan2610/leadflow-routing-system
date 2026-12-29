@@ -1,0 +1,6 @@
+# Used by Streamlit Community Cloud and for a local install: pip install -r requirements.txt
+-r backend/requirements.txt
+streamlit>=1.38
+requests>=2.32
+pandas>=2.2
+plotly>=5.24
